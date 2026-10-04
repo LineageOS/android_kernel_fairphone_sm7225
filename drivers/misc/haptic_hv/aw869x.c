@@ -1218,6 +1218,10 @@ static void aw869x_misc_para_init(struct aw_haptic *aw_haptic)
 			    AW_I2C_BYTE_EIGHT);
 	aw_haptic->index = reg_val[0];
 	memcpy(aw_haptic->seq, reg_val, AW_SEQUENCER_SIZE);
+	/* Set wait slot to 64 samples */
+	haptic_hv_i2c_write_bits(aw_haptic, AW869X_REG_DBGCTRL,
+				 AW869X_BIT_DBGCTRL_WAITSLOT_MASK,
+				 AW869X_BIT_DBGCTRL_WAITSLOT_64);
 	haptic_hv_i2c_writes(aw_haptic, AW869X_REG_BSTDBG1,
 			     aw_haptic->info.bstdbg, AW_I2C_BYTE_THREE);
 	haptic_hv_i2c_writes(aw_haptic, AW869X_REG_TSET, &aw_haptic->info.tset,
