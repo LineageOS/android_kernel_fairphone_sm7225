@@ -546,6 +546,20 @@
             bias-pull-up;
         };
     };
+
+    gpio85_input_pull_up: gpio85_input_pull_up {
+        mux {
+            pins = "gpio85";
+            function = "gpio";
+        };
+
+        config {
+            pins = "gpio85";
+            drive-strength = <2>;
+            bias-pull-up;
+            input-enable;
+        };
+    };
 };
 
 &soc {
@@ -614,26 +628,32 @@
 {
     status = "ok";
 
-    aw8695_haptic@5A {
-        compatible = "awinic,aw8695_haptic";
+    haptic_hv@5A {
+        compatible = "awinic,haptic_hv";
         reg = <0x5A>;
-        reset-gpio = <&tlmm 90 0>;
         irq-gpio = <&tlmm 85 0>;
-        vib_mode = < 0 >;   /*mode:   RAM mode->0; CONT mode -> 1*/
-        vib_f0_pre = < 2350 >;
-        vib_f0_cali_percen = < 7 >;
-        vib_cont_drv_lev = < 125 >;
-        vib_cont_drv_lvl_ov = < 155 >;
-        vib_cont_td = < 0x006c >;
-        vib_cont_zc_thr = < 0x0ff1 >;  /*hq 0x08F8 */
-        vib_cont_num_brk = < 3 >;
-        vib_f0_coeff = < 260 >; /*Don't modify it    2.604167*/
-        vib_f0_trace_parameter = < 0x05 0x03 0x02 0x0f >;
-        vib_bemf_config = < 0x10 0x08 0x03 0xf8 >;
-        vib_sw_brake = < 0x2c >;
-        vib_tset = < 0x12 >;
-        vib_r_spare = < 0x68 >;
-        vib_bstdbg = < 0x30 0xeb 0xd4 0 0 0 >;
+        reset-gpio = <&tlmm 90 0>;
+        pinctrl-names = "irq_active";
+        pinctrl-0 = <&gpio85_input_pull_up>;
+        f0_pre = <2350>;
+        f0_cali_percent = /bits/ 8 <7>;
+        mode = /bits/ 8 <5>;
+
+        /* AW869X */
+        aw869x_cont_drv_lev = /bits/ 8 <125>;
+        aw869x_cont_drv_lvl_ov = /bits/ 8 <155>;
+        aw869x_cont_td = <0x006c>;
+        aw869x_cont_zc_thr = <0x0ff1>;  /* hq 0x08F8 */
+        aw869x_cont_num_brk = /bits/ 8 <3>;
+        aw869x_f0_coeff = <260>; /* Don't modify it 2.604167 */
+        aw869x_duration_time = /bits/ 8 <20 30 60>;
+        aw869x_f0_trace_parameter = /bits/ 8 <0x05 0x03 0x02 0x0f>;
+        aw869x_bemf_config = /bits/ 8 <0x10 0x08 0x03 0xf8>;
+        aw869x_tset = /bits/ 8 <0x12>;
+        aw869x_r_spare = /bits/ 8 <0x68>;
+        aw869x_bstdbg = /bits/ 8 <0x30 0xeb 0xd4 0 0 0>;
+        aw869x_trig_config = /bits/ 8 <0 1 1 1 2 0 1 1 1 2 0 1 1 1 2>;
+        aw869x_bst_vol_default = <8500>;
         status = "okay";
     };
 };
